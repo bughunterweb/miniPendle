@@ -76,7 +76,7 @@ deposits[msg.sender][id] = DepositInfo({
 } 
 
 
-
+// @param id --> uint256(keccak256(abi.encodePacked(msg.sender, block.timestamp))); which was used during deposit
 function withdraw (uint256 id) public {
 
 DepositInfo memory UserDepositInfo = deposits[msg.sender][id];
