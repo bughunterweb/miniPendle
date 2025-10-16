@@ -33,7 +33,7 @@ contract MiniPendleTest is Test {
     function testPTWithdraw() public {
         // Deposit PT first
         vm.prank(user);
-        pendle.deposit{value: .95 ether}(address(pt));
+        pendle.deposit{value: .98 ether}(address(pt));
         depositIdPT = uint256(keccak256(abi.encodePacked(user, block.timestamp)));
 
         // Fast forward 365 days
@@ -58,7 +58,7 @@ contract MiniPendleTest is Test {
         // Deposit YT first
         vm.prank(user);
 
-        pendle.deposit{value: .2 ether}(address(yt));
+        pendle.deposit{value: 1 ether}(address(yt));
         depositIdYT = uint256(keccak256(abi.encodePacked(user, block.timestamp)));
 
         // Simulate yield: change the GlobalIndex
