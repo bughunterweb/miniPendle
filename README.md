@@ -68,5 +68,8 @@ How much lido's 1 stEth grows at any specific day will be stored in variable ` G
 3) Some user will made more profit and some will make less on Yeild token and answer is yes , it's their choice when they reedems their yeild token since if they withdraws early protocol will make profit.
   
 4) Here Protocol didn't add any time limit for principal token , like they can withdraws even after a year there is no limit , yes since as long as they don't reedem their principal token even after 1 year protocol has their .96 stEth token which is yeild genearting token , so protocol will make profit but user will only get 1 stEth token in return not more so protocol profits here.
+  
+5) deposit function is vulnerable to Reentrant attack, when we send them left out token using this --> payable(msg.sender).transfer(returnAmount); , they can re- enter in deposit function and can mint token again because minting token depends on msg.value which doesn't change during re-eneter,but using this contract it is safe , because withdrawl of token depends on your position.amount which can be updated once only even if attacker re-enters , but since pt and yt token is erc20 , so they can use extra minted token in secondary market , so it's a bug.
+
 
 
